@@ -4,9 +4,9 @@
 from pathlib import Path
 
 ENTRY = (
-    "Spend $25 on 100 printed vinyl stickers at $0.25 each, "
-    "sell them at a Saturday market for $2 each within 7 days, "
-    "and keep about $175 after the print cost."
+    "Day 1: spend $25 on 50 vinyl laptop stickers at $0.50 each. "
+    "Days 2-6: sell them for $2 each at a Saturday market and campus boards. "
+    "By day 7 that is $100 sold, $75 after the print cost."
 )
 
 
@@ -23,8 +23,10 @@ def main() -> None:
     for banned in ("gambl", "crypto", "bitcoin", "lottery"):
         if banned in lowered:
             raise SystemExit(f"banned topic: {banned}")
-    if "$25" not in body or "7 days" not in body:
+    if "$25" not in body or "day 7" not in body.lower():
         raise SystemExit("entry must name the $25 spend and the 7-day window")
+    if "sticker" not in lowered or "$2" not in body or "$0.50" not in body:
+        raise SystemExit("entry must name the product, unit cost, and sell price")
     out.write_text(text, encoding="utf-8")
 
 
